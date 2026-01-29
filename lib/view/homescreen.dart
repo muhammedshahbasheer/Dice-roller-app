@@ -11,55 +11,108 @@ class Homescreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.amber,
-      body: GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTap: () {
-          controller.rollDice();
-          Get.to(
-            () => const ResultScreen(),
-            transition: Transition.rightToLeft,
-            duration: const Duration(milliseconds: 300),
-          );
-        },
-        child: Center(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
+      body: Container(
+        // 🎨 Modern vibrant gradient background
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [Color(0xFFFFD200), Color(0xFFF7971E)],
+          ),
+        ),
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: () {
+            controller.rollDice();
+            Get.to(
+                  () => const ResultScreen(),
+              transition: Transition.cupertino, // Smoother transition
+              duration: const Duration(milliseconds: 400),
+            );
+          },
+          child: Stack(
             children: [
-              // 🎲 App title
-              const Text(
-                'DICE ROLLER',
-                style: TextStyle(
-                  fontSize: 28,
-                  fontWeight: FontWeight.bold,
-                  letterSpacing: 2,
-                  color: Colors.black,
+              // 🌫️ Subtle background decoration
+              Positioned(
+                top: -50,
+                right: -50,
+                child: CircleAvatar(
+                  radius: 100,
+                  backgroundColor: Colors.white.withOpacity(0.1),
                 ),
               ),
 
-              const SizedBox(height: 40),
+              Center(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    // 🎲 Modern Title with Shadow
+                    Text(
+                      'DICE ROLLER',
+                      style: TextStyle(
+                        fontSize: 36,
+                        fontWeight: FontWeight.w700,
+                        letterSpacing: 4,
+                        color: Colors.black.withOpacity(0.8),
+                        shadows: [
+                          Shadow(
+                            color: Colors.white.withOpacity(0.5),
+                            offset: const Offset(2, 2),
+                            blurRadius: 4,
+                          ),
+                        ],
+                      ),
+                    ),
 
-              // 🎯 Dice button
-              AnimatedContainer(
-                duration: const Duration(milliseconds: 300),
-                curve: Curves.easeOut,
-                width: 100,
-                height: 100,
-                decoration: const BoxDecoration(
-                  color: Color(0xff554F4F),
-                  shape: BoxShape.circle,
+                    const SizedBox(height: 60),
+
+                    // 🎯 The Interactive Dice Button
+                    Container(
+                      padding: const EdgeInsets.all(20),
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: const Color(0xFF333333),
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.black.withOpacity(0.3),
+                            blurRadius: 20,
+                            offset: const Offset(0, 10),
+                          ),
+                          BoxShadow(
+                            color: Colors.orange.withOpacity(0.5),
+                            blurRadius: 40,
+                            spreadRadius: -10,
+                          ),
+                        ],
+                      ),
+                      child: const Icon(
+                        Icons.casino,
+                        color: Colors.white,
+                        size: 80,
+                      ),
+                    ),
+
+                    const SizedBox(height: 40),
+
+                    // 👉 Animated-style Hint
+                    Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+                      decoration: BoxDecoration(
+                        color: Colors.black.withOpacity(0.05),
+                        borderRadius: BorderRadius.circular(30),
+                      ),
+                      child: const Text(
+                        'TAP ANYWHERE TO ROLL',
+                        style: TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w700,
+                          color: Colors.black87,
+                          letterSpacing: 1.2,
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
-                child: const Center(
-                  child: Icon(Icons.casino, color: Colors.white, size: 40),
-                ),
-              ),
-
-              const SizedBox(height: 30),
-
-              // 👉 Hint text
-              const Text(
-                'Tap to Roll',
-                style: TextStyle(fontSize: 16, color: Colors.black54),
               ),
             ],
           ),
